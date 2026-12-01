@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل أدوات الذكاء الاصطناعي</title>
+<meta name="description" content="دليل عربي يجمع 100 أداة ذكاء اصطناعي مصنفة في 10 أقسام: المحادثة، الصور، الفيديو، الصوت، الكتابة، البرمجة، التصميم، البحث، الإنتاجية، والتسويق.">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --surface-2:#eef0f7; --text:#151827; --muted:#5d6377;
+  --border:#e2e5ef; --brand:#6d4aff; --brand-2:#00b3a4; --brand-soft:#efeaff;
+  --free:#0f8a5f; --free-bg:#e3f6ee; --freemium:#a15c00; --freemium-bg:#fff1dc; --paid:#b4234a; --paid-bg:#fde6ec;
+  --shadow:0 1px 2px rgba(20,24,40,.06),0 8px 24px rgba(20,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d0f18; --surface:#161927; --surface-2:#1e2233; --text:#eceef6; --muted:#9aa0b6;
+    --border:#272b3e; --brand:#9b85ff; --brand-2:#2fd4c4; --brand-soft:#241f45;
+    --free:#4fd6a0; --free-bg:#123227; --freemium:#ffc069; --freemium-bg:#3a2a12; --paid:#ff8aa6; --paid-bg:#3c1622;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d0f18; --surface:#161927; --surface-2:#1e2233; --text:#eceef6; --muted:#9aa0b6;
+  --border:#272b3e; --brand:#9b85ff; --brand-2:#2fd4c4; --brand-soft:#241f45;
+  --free:#4fd6a0; --free-bg:#123227; --freemium:#ffc069; --freemium-bg:#3a2a12; --paid:#ff8aa6; --paid-bg:#3c1622;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));font-size:1.1rem}
+.top nav{margin-inline-start:auto;display:flex;gap:4px;align-items:center}
+.top nav a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:500}
+.top nav a:hover{background:var(--surface-2);color:var(--text)}
+.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:1.05rem}
+@media (max-width:640px){.top nav a.hide-sm{display:none}}
+
+/* Hero */
+.hero{padding:56px 0 28px;text-align:center}
+.badge{display:inline-block;background:var(--brand-soft);color:var(--brand);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.25;margin:16px 0 12px;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:640px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 18px;min-width:110px}
+.stat b{display:block;font-size:1.5rem;font-weight:800}
+.stat small{color:var(--muted)}
+
+/* Search + filters */
+.controls{position:sticky;top:64px;z-index:15;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border)}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;height:48px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:0 44px 0 14px;font:inherit;font-size:1rem}
+.search input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.search .s-ico{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+select{height:48px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:0 12px;font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-weight:500;white-space:nowrap}
+.chip .n{color:var(--muted);font-size:.85em;margin-inline-start:4px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip[aria-pressed="true"] .n{color:rgba(255,255,255,.8)}
+
+/* Sections & cards */
+main{padding:20px 0 60px}
+.result-info{color:var(--muted);margin:8px 0 4px}
+section.cat{scroll-margin-top:150px;margin-top:32px}
+.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cat-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:var(--surface);border:1px solid var(--border)}
+.cat-head h2{margin:0;font-size:1.4rem}
+.cat-head p{margin:0;color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--brand)}
+.card-top{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:1.1rem;flex:0 0 auto;direction:ltr}
+.card h3{margin:0;font-size:1.08rem;direction:ltr;text-align:right}
+.card .cat-name{color:var(--muted);font-size:.85rem}
+.fav{margin-inline-start:auto;border:none;background:none;cursor:pointer;font-size:1.2rem;color:var(--muted);padding:4px}
+.fav[aria-pressed="true"]{color:#f5b400}
+.card p{margin:0;color:var(--muted);font-size:.97rem;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.price.free{color:var(--free);background:var(--free-bg)}
+.price.freemium{color:var(--freemium);background:var(--freemium-bg)}
+.price.paid{color:var(--paid);background:var(--paid-bg)}
+.visit{text-decoration:none;font-weight:700;color:var(--brand);padding:6px 12px;border-radius:10px;border:1px solid var(--border)}
+.visit:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty{text-align:center;padding:60px 16px;color:var(--muted)}
+.empty b{display:block;font-size:1.2rem;color:var(--text);margin-bottom:6px}
+
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);text-align:center;font-size:.95rem}
+#toTop{position:fixed;bottom:20px;inset-inline-start:20px;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--shadow)}
+#toTop.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark">✦</span> دليل أدوات الذكاء الاصطناعي</a>
+    <nav>
+      <a href="#tools" class="hide-sm">الأدوات</a>
+      <a href="#" id="favLink" class="hide-sm">المفضلة</a>
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل المظهر" title="تبديل المظهر">◐</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">محدّث لعام 2026</span>
+    <h1>اكتشف أفضل <span>100 أداة</span> ذكاء اصطناعي<br>في مكان واحد</h1>
+    <p>دليل عربي مصنّف يساعدك على اختيار الأداة المناسبة لعملك: من المحادثة وتوليد الصور، إلى البرمجة والتسويق والأتمتة.</p>
+    <div class="stats">
+      <div class="stat"><b id="statTools">100</b><small>أداة</small></div>
+      <div class="stat"><b id="statCats">10</b><small>أقسام</small></div>
+      <div class="stat"><b id="statFree">0</b><small>مجانية أو بخطة مجانية</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="controls" id="tools">
+  <div class="wrap">
+    <div class="search-row">
+      <label class="search">
+        <span class="s-ico" aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="ابحث عن أداة… مثال: صور، فيديو، ChatGPT" aria-label="بحث">
+      </label>
+      <select id="price" aria-label="التسعير">
+        <option value="all">كل الأسعار</option>
+        <option value="free">مجانية</option>
+        <option value="freemium">مجانية جزئياً</option>
+        <option value="paid">مدفوعة</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="الأقسام"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="result-info" id="info" aria-live="polite"></div>
+  <div id="list"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    دليل أدوات الذكاء الاصطناعي — الأسعار والمزايا تتغير باستمرار، فتحقّق من الموقع الرسمي لكل أداة قبل الاشتراك.
+  </div>
+</footer>
+
+<button class="icon-btn" id="toTop" aria-label="العودة للأعلى">↑</button>
+
+<script>
+const CATS = [
+  {id:"chat",   name:"المحادثة والمساعدات الذكية", icon:"💬", color:"#6d4aff", desc:"روبوتات محادثة ومساعدون للإجابة والتحليل وإنجاز المهام"},
+  {id:"image",  name:"توليد الصور",               icon:"🎨", color:"#e0447c", desc:"حوّل الوصف النصي إلى صور ورسومات احترافية"},
+  {id:"video",  name:"الفيديو",                   icon:"🎬", color:"#f06a2b", desc:"إنشاء الفيديو وتحريره والأفاتار الناطق"},
+  {id:"audio",  name:"الصوت والموسيقى",           icon:"🎧", color:"#00a6a6", desc:"تحويل النص لكلام، الموسيقى، والتفريغ الصوتي"},
+  {id:"write",  name:"الكتابة والمحتوى",          icon:"✍️", color:"#2f7de1", desc:"كتابة المقالات والتدقيق وإعادة الصياغة والترجمة"},
+  {id:"code",   name:"البرمجة والتطوير",          icon:"💻", color:"#1f9d55", desc:"مساعدو برمجة وبناء تطبيقات ومواقع بالوصف"},
+  {id:"design", name:"التصميم والعروض",           icon:"🖌️", color:"#c84fd8", desc:"تصميم الجرافيك والهويات والعروض التقديمية"},
+  {id:"research",name:"البحث والتعليم",           icon:"🎓", color:"#7a5c2e", desc:"البحث العلمي وتلخيص المصادر والتعلّم"},
+  {id:"product",name:"الإنتاجية والأتمتة",        icon:"⚡", color:"#d4a106", desc:"أتمتة سير العمل والاجتماعات وإدارة الوقت"},
+  {id:"market", name:"التسويق والأعمال",          icon:"📈", color:"#d6453d", desc:"السيو والإعلانات وخدمة العملاء ووسائل التواصل"}
+];
+
+// price: free | freemium | paid
+const T = (name,url,cat,price,desc,tags="") => ({name,url,cat,price,desc,tags});
+const TOOLS = [
+  // المحادثة
+  T("ChatGPT","https://chatgpt.com","chat","freemium","مساعد OpenAI الشهير للمحادثة والكتابة وتحليل الملفات وتوليد الصور.","openai gpt شات"),
+  T("Claude","https://claude.ai","chat","freemium","مساعد Anthropic المتميز في الكتابة الطويلة والتحليل والبرمجة وقراءة المستندات.","anthropic كلود"),
+  T("Gemini","https://gemini.google.com","chat","freemium","مساعد Google المتكامل مع البحث وخدمات Workspace مثل Gmail وDocs.","google جيميني"),
+  T("Microsoft Copilot","https://copilot.microsoft.com","chat","freemium","مساعد مايكروسوفت للمحادثة والبحث، ومدمج في Windows وتطبيقات Office.","microsoft كوبايلوت"),
+  T("Perplexity","https://www.perplexity.ai","chat","freemium","محرك إجابات يبحث في الويب ويقدّم ردوداً موثّقة بالمصادر.","بحث مصادر"),
+  T("Grok","https://grok.com","chat","freemium","مساعد xAI المرتبط بمنصة X مع اطلاع على الأحداث الجارية.","xai جروك"),
+  T("DeepSeek","https://chat.deepseek.com","chat","free","نموذج صيني قوي في الاستدلال والرياضيات والبرمجة، مجاني الاستخدام.","ديب سيك"),
+  T("Le Chat","https://chat.mistral.ai","chat","freemium","مساعد Mistral الأوروبي السريع مع بحث ويب وتحليل مستندات.","mistral ميسترال"),
+  T("Meta AI","https://www.meta.ai","chat","free","مساعد ميتا المدمج في واتساب وإنستغرام وماسنجر.","meta واتساب"),
+  T("Poe","https://poe.com","chat","freemium","منصة واحدة للوصول إلى نماذج متعددة وإنشاء روبوتات مخصصة.","نماذج متعددة"),
+  // الصور
+  T("Midjourney","https://www.midjourney.com","image","paid","من أشهر مولّدات الصور الفنية بجودة وأسلوب بصري مميزين.","ميدجورني فن"),
+  T("Leonardo.ai","https://leonardo.ai","image","freemium","منصة متكاملة لتوليد الصور وأصول الألعاب مع نماذج وأدوات تحرير.","ليوناردو"),
+  T("Adobe Firefly","https://firefly.adobe.com","image","freemium","مولّد صور من أدوبي آمن للاستخدام التجاري ومدمج مع فوتوشوب.","adobe أدوبي"),
+  T("Ideogram","https://ideogram.ai","image","freemium","يتفوّق في كتابة النصوص داخل الصور والشعارات والملصقات.","نصوص شعار"),
+  T("FLUX","https://bfl.ai","image","freemium","نماذج Black Forest Labs لتوليد صور واقعية بدقة عالية.","فلكس"),
+  T("Stable Diffusion","https://stability.ai","image","free","نموذج مفتوح المصدر يمكن تشغيله محلياً وتخصيصه بالكامل.","مفتوح المصدر"),
+  T("Krea","https://www.krea.ai","image","freemium","توليد وتحسين الصور في الوقت الحقيقي مع رفع الدقة.","كريا upscale"),
+  T("Recraft","https://www.recraft.ai","image","freemium","توليد صور ورسومات متجهة (SVG) وأيقونات بهوية موحّدة.","vector متجه"),
+  T("Playground","https://playground.com","image","freemium","تصميم صور ومنشورات سوشيال ميديا بالوصف النصي بسهولة.","بلايغراوند"),
+  T("Microsoft Designer","https://designer.microsoft.com","image","free","إنشاء صور وتصاميم ودعوات ومنشورات مجاناً من مايكروسوفت.","مايكروسوفت"),
+  // الفيديو
+  T("Runway","https://runwayml.com","video","freemium","استوديو فيديو متقدّم لتوليد المشاهد وتحريرها بالذكاء الاصطناعي.","رنواي"),
+  T("Sora","https://sora.com","video","freemium","مولّد الفيديو من OpenAI لإنشاء مقاطع واقعية من النص.","openai سورا"),
+  T("Google Veo","https://labs.google/flow","video","paid","نموذج Google لتوليد فيديو سينمائي مع الصوت عبر أداة Flow.","فيو جوجل"),
+  T("Kling AI","https://klingai.com","video","freemium","توليد فيديو بحركة واقعية من النص أو الصور.","كلينغ"),
+  T("Luma Dream Machine","https://lumalabs.ai","video","freemium","تحويل النصوص والصور إلى مقاطع فيديو سلسة.","لوما"),
+  T("Pika","https://pika.art","video","freemium","مقاطع قصيرة ومؤثرات إبداعية ممتعة لصنّاع المحتوى.","بيكا"),
+  T("HeyGen","https://www.heygen.com","video","freemium","أفاتار ناطق وترجمة الفيديو مع مزامنة الشفاه بعدة لغات منها العربية.","أفاتار ترجمة"),
+  T("Synthesia","https://www.synthesia.io","video","freemium","فيديوهات تدريبية بمقدّمين افتراضيين يتحدثون أكثر من 140 لغة.","تدريب مقدم"),
+  T("CapCut","https://www.capcut.com","video","freemium","محرّر فيديو شامل مع ترجمة تلقائية ومؤثرات ذكية.","كاب كات مونتاج"),
+  T("Descript","https://www.descript.com","video","freemium","حرّر الفيديو والبودكاست بتعديل النص المفرّغ كأنه مستند.","بودكاست مونتاج"),
+  // الصوت
+  T("ElevenLabs","https://elevenlabs.io","audio","freemium","أصوات واقعية جداً لتحويل النص لكلام واستنساخ الصوت والدبلجة.","tts تعليق صوتي"),
+  T("Suno","https://suno.com","audio","freemium","أنشئ أغاني كاملة بالكلمات واللحن من وصف نصي.","موسيقى أغاني"),
+  T("Udio","https://www.udio.com","audio","freemium","توليد موسيقى عالية الجودة بأنماط متنوعة.","موسيقى"),
+  T("Murf AI","https://murf.ai","audio","freemium","استوديو تعليق صوتي احترافي للفيديوهات والعروض.","تعليق صوتي"),
+  T("Adobe Podcast","https://podcast.adobe.com","audio","freemium","تحسين جودة التسجيلات وإزالة الضوضاء بنقرة واحدة.","بودكاست ضوضاء"),
+  T("Otter.ai","https://otter.ai","audio","freemium","تفريغ الاجتماعات والمحاضرات نصياً وتلخيصها تلقائياً.","تفريغ نص"),
+  T("Speechify","https://speechify.com","audio","freemium","استمع إلى المقالات والكتب وملفات PDF بأصوات طبيعية.","قراءة كتب"),
+  T("Krisp","https://krisp.ai","audio","freemium","إلغاء الضوضاء في المكالمات وتدوين ملاحظات الاجتماعات.","ضوضاء مكالمات"),
+  T("AIVA","https://www.aiva.ai","audio","freemium","مؤلف موسيقي آلي للموسيقى التصويرية والخلفيات.","موسيقى تصويرية"),
+  T("LALAL.AI","https://www.lalal.ai","audio","freemium","فصل الصوت البشري عن الموسيقى والآلات بدقة عالية.","فصل صوت"),
+  // الكتابة
+  T("Grammarly","https://www.grammarly.com","write","freemium","تدقيق إملائي ونحوي وتحسين أسلوب الكتابة بالإنجليزية.","تدقيق"),
+  T("QuillBot","https://quillbot.com","write","freemium","إعادة صياغة النصوص وتلخيصها وفحص القواعد.","صياغة تلخيص"),
+  T("DeepL","https://www.deepl.com","write","freemium","ترجمة آلية عالية الدقة تدعم العربية، مع أداة DeepL Write.","ترجمة"),
+  T("Jasper","https://www.jasper.ai","write","paid","منصة كتابة تسويقية للفرق تحافظ على صوت العلامة التجارية.","تسويق محتوى"),
+  T("Copy.ai","https://www.copy.ai","write","freemium","كتابة إعلانات وإيميلات ومحتوى مبيعات بسرعة.","إعلانات"),
+  T("Writesonic","https://writesonic.com","write","freemium","كتابة مقالات محسّنة لمحركات البحث ومحتوى المدونات.","مقالات seo"),
+  T("Notion AI","https://www.notion.com/product/ai","write","freemium","كتابة وتلخيص وبحث داخل مساحة عمل Notion.","نوشن ملاحظات"),
+  T("Wordtune","https://www.wordtune.com","write","freemium","اقتراحات لإعادة كتابة الجمل بأساليب ونبرات مختلفة.","صياغة"),
+  T("Rytr","https://rytr.me","write","freemium","مساعد كتابة اقتصادي لأكثر من 40 نوعاً من المحتوى.","كتابة"),
+  T("Sudowrite","https://www.sudowrite.com","write","paid","مساعد مخصص لكتّاب الروايات والقصص الإبداعية.","رواية قصص"),
+  // البرمجة
+  T("GitHub Copilot","https://github.com/features/copilot","code","freemium","مساعد البرمجة داخل المحرر لإكمال الكود وكتابة الدوال.","github كود"),
+  T("Claude Code","https://www.claude.com/product/claude-code","code","paid","وكيل برمجة من Anthropic يعمل في الطرفية ويعدّل المشاريع كاملة.","anthropic وكيل"),
+  T("Cursor","https://cursor.com","code","freemium","محرر أكواد مبني على الذكاء الاصطناعي يفهم مشروعك بالكامل.","محرر ide"),
+  T("Windsurf","https://windsurf.com","code","freemium","محرر برمجة ذكي بوكيل يكتب وينفّذ التعديلات.","محرر"),
+  T("Replit","https://replit.com","code","freemium","ابنِ وانشر التطبيقات من المتصفح بمساعدة وكيل ذكي.","استضافة"),
+  T("v0","https://v0.app","code","freemium","توليد واجهات React وصفحات ويب كاملة من الوصف.","واجهات react"),
+  T("Bolt.new","https://bolt.new","code","freemium","أنشئ تطبيقات ويب كاملة وشغّلها مباشرة في المتصفح.","تطبيقات"),
+  T("Lovable","https://lovable.dev","code","freemium","حوّل فكرتك إلى تطبيق ويب جاهز بالمحادثة دون خبرة برمجية.","بدون كود"),
+  T("Tabnine","https://www.tabnine.com","code","paid","إكمال كود يركّز على الخصوصية وإمكانية التشغيل الخاص للشركات.","خصوصية"),
+  T("Gemini Code Assist","https://codeassist.google","code","freemium","مساعد برمجة من Google داخل VS Code وJetBrains.","google"),
+  // التصميم
+  T("Canva","https://www.canva.com","design","freemium","منصة تصميم سهلة مع أدوات Magic Studio الذكية.","كانفا تصميم"),
+  T("Figma","https://www.figma.com","design","freemium","تصميم الواجهات والنماذج الأولية مع ميزات Figma AI.","فيجما واجهات"),
+  T("Gamma","https://gamma.app","design","freemium","أنشئ عروضاً تقديمية ومستندات ومواقع جاهزة من فكرة.","عروض بوربوينت"),
+  T("Beautiful.ai","https://www.beautiful.ai","design","paid","عروض تقديمية بتنسيق تلقائي ذكي واحترافي.","عروض"),
+  T("Uizard","https://uizard.io","design","freemium","حوّل الرسومات اليدوية والأفكار إلى تصاميم تطبيقات.","واجهات"),
+  T("Looka","https://looka.com","design","paid","صمّم شعاراً وهوية بصرية كاملة لمشروعك خلال دقائق.","شعار هوية"),
+  T("Remove.bg","https://www.remove.bg","design","freemium","إزالة خلفية الصور تلقائياً بنقرة واحدة.","خلفية"),
+  T("Photoroom","https://www.photoroom.com","design","freemium","صور منتجات احترافية للمتاجر الإلكترونية بخلفيات ذكية.","منتجات متجر"),
+  T("Framer","https://www.framer.com","design","freemium","صمّم وانشر مواقع ويب احترافية مع توليد الصفحات بالذكاء الاصطناعي.","مواقع"),
+  T("Magnific AI","https://magnific.ai","design","paid","رفع دقة الصور وإضافة تفاصيل مذهلة إليها.","upscale دقة"),
+  // البحث والتعليم
+  T("NotebookLM","https://notebooklm.google.com","research","free","ارفع مصادرك واسأل عنها، واحصل على ملخصات وبودكاست صوتي.","google مصادر"),
+  T("Consensus","https://consensus.app","research","freemium","إجابات مستندة إلى الأبحاث العلمية المحكّمة.","أبحاث علمية"),
+  T("Elicit","https://elicit.com","research","freemium","مساعد بحثي لاستخراج البيانات من الأوراق العلمية ومراجعتها.","مراجعة أدبيات"),
+  T("SciSpace","https://scispace.com","research","freemium","اقرأ الأوراق العلمية واشرحها وتحاور معها.","أوراق علمية"),
+  T("Scite","https://scite.ai","research","paid","تحقق من كيفية استشهاد الأبحاث ببعضها: دعماً أو نقضاً.","استشهادات"),
+  T("Semantic Scholar","https://www.semanticscholar.org","research","free","محرك بحث أكاديمي مجاني مع ملخصات ذكية.","أكاديمي"),
+  T("ResearchRabbit","https://www.researchrabbit.ai","research","free","اكتشف الأبحاث المرتبطة وتتبّع مجالك البحثي.","أبحاث"),
+  T("Connected Papers","https://www.connectedpapers.com","research","freemium","خرائط بصرية للأوراق العلمية المترابطة.","خرائط"),
+  T("Khanmigo","https://www.khanmigo.ai","research","freemium","معلّم خصوصي ذكي من أكاديمية خان للطلاب والمعلمين.","تعليم طلاب"),
+  T("Duolingo","https://www.duolingo.com","research","freemium","تعلّم اللغات مع محادثات وشرح بالذكاء الاصطناعي.","لغات"),
+  // الإنتاجية
+  T("Zapier","https://zapier.com","product","freemium","اربط آلاف التطبيقات وأتمت المهام مع وكلاء ذكيين.","أتمتة"),
+  T("Make","https://www.make.com","product","freemium","بناء سيناريوهات أتمتة مرئية معقدة بسهولة.","أتمتة"),
+  T("n8n","https://n8n.io","product","freemium","منصة أتمتة مفتوحة المصدر قابلة للاستضافة الذاتية.","مفتوح المصدر"),
+  T("Fireflies.ai","https://fireflies.ai","product","freemium","تسجيل الاجتماعات وتفريغها وتلخيصها تلقائياً.","اجتماعات"),
+  T("tl;dv","https://tldv.io","product","freemium","مسجّل اجتماعات Zoom وMeet وTeams مع ملخصات ذكية.","اجتماعات"),
+  T("Motion","https://www.usemotion.com","product","paid","تقويم ذكي يجدول مهامك ومشاريعك تلقائياً.","تقويم جدولة"),
+  T("Reclaim.ai","https://reclaim.ai","product","freemium","حماية وقت التركيز وجدولة العادات في تقويم Google.","وقت"),
+  T("Taskade","https://www.taskade.com","product","freemium","إدارة المهام والخرائط الذهنية مع وكلاء ذكاء اصطناعي.","مهام"),
+  T("ClickUp Brain","https://clickup.com/ai","product","paid","مساعد ذكي لإدارة المشاريع والمعرفة داخل ClickUp.","مشاريع"),
+  T("Superhuman","https://superhuman.com","product","paid","بريد إلكتروني فائق السرعة مع كتابة وفرز ذكيين.","بريد إيميل"),
+  // التسويق
+  T("HubSpot Breeze","https://www.hubspot.com/products/artificial-intelligence","market","freemium","أدوات وكلاء HubSpot الذكية للتسويق والمبيعات وخدمة العملاء.","crm مبيعات"),
+  T("Semrush","https://www.semrush.com","market","freemium","تحليل السيو والكلمات المفتاحية والمنافسين.","seo سيو"),
+  T("Surfer SEO","https://surferseo.com","market","paid","تحسين المحتوى ليتصدّر نتائج البحث.","seo"),
+  T("AdCreative.ai","https://www.adcreative.ai","market","paid","توليد تصاميم إعلانية عالية التحويل.","إعلانات"),
+  T("Hootsuite","https://www.hootsuite.com","market","paid","إدارة وجدولة منشورات السوشيال ميديا مع كاتب ذكي.","سوشيال"),
+  T("Buffer","https://buffer.com","market","freemium","جدولة المنشورات مع مساعد كتابة ذكي.","سوشيال"),
+  T("Opus Clip","https://www.opus.pro","market","freemium","قصّ الفيديوهات الطويلة إلى مقاطع قصيرة جاهزة للنشر.","ريلز شورتس"),
+  T("Pictory","https://pictory.ai","market","paid","تحويل المقالات والنصوص إلى فيديوهات تسويقية.","فيديو"),
+  T("Intercom Fin","https://fin.ai","market","paid","وكيل خدمة عملاء ذكي يجيب على الاستفسارات تلقائياً.","دعم عملاء"),
+  T("Tidio","https://www.tidio.com","market","freemium","دردشة مباشرة وروبوت محادثة للمتاجر الإلكترونية.","شات بوت متجر")
+];
+
+const PRICE_LABEL = {free:"مجانية", freemium:"مجانية جزئياً", paid:"مدفوعة"};
+const catById = Object.fromEntries(CATS.map(c=>[c.id,c]));
+
+// storage (safe)
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+let favs = new Set(store.get("aiTools.favs",[]));
+const state = { q:"", cat:"all", price:"all" };
+
+// Arabic normalization for search
+const norm = s => (s||"").toLowerCase()
+  .replace(/[ً-ْـ]/g,"")
+  .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+
+TOOLS.forEach(t=>{ t._s = norm([t.name,t.desc,t.tags,catById[t.cat].name].join(" ")); });
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderChips(){
+  const counts = {all:TOOLS.length, fav:favs.size};
+  CATS.forEach(c=>counts[c.id]=TOOLS.filter(t=>t.cat===c.id).length);
+  const items = [{id:"all",name:"الكل",icon:"✨"},{id:"fav",name:"المفضلة",icon:"★"},...CATS];
+  $("#chips").innerHTML = items.map(c=>
+    `<button class="chip" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${c.icon} ${c.name}<span class="n">${counts[c.id]}</span></button>`
+  ).join("");
+}
+
+function card(t){
+  const c = catById[t.cat];
+  const fav = favs.has(t.name);
+  return `<article class="card">
+    <div class="card-top">
+      <div class="avatar" style="background:${c.color}">${esc(t.name.replace(/[^A-Za-z0-9]/g,"").slice(0,2) || t.name.slice(0,1))}</div>
+      <div><h3>${esc(t.name)}</h3><div class="cat-name">${c.icon} ${c.name}</div></div>
+      <button class="fav" data-fav="${esc(t.name)}" aria-pressed="${fav}" aria-label="إضافة إلى المفضلة" title="المفضلة">${fav?"★":"☆"}</button>
+    </div>
+    <p>${esc(t.desc)}</p>
+    <div class="card-foot">
+      <span class="price ${t.price}">${PRICE_LABEL[t.price]}</span>
+      <a class="visit" href="${t.url}" target="_blank" rel="noopener noreferrer">زيارة الموقع ←</a>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q = norm(state.q.trim());
+  const terms = q.split(/\s+/).filter(Boolean);
+  const filtered = TOOLS.filter(t =>
+    (state.cat==="all" || (state.cat==="fav" ? favs.has(t.name) : t.cat===state.cat)) &&
+    (state.price==="all" || t.price===state.price) &&
+    terms.every(w=>t._s.includes(w))
+  );
+  $("#info").textContent = filtered.length===TOOLS.length ? `عرض جميع الأدوات (${TOOLS.length})` : `${filtered.length} نتيجة`;
+  if(!filtered.length){
+    $("#list").innerHTML = `<div class="empty"><b>لا توجد نتائج</b>${state.cat==="fav"?"لم تضف أي أداة إلى المفضلة بعد. اضغط ☆ على أي بطاقة.":"جرّب كلمة بحث مختلفة أو قسماً آخر."}</div>`;
+    return;
+  }
+  $("#list").innerHTML = CATS.map(c=>{
+    const items = filtered.filter(t=>t.cat===c.id);
+    if(!items.length) return "";
+    return `<section class="cat" id="cat-${c.id}">
+      <div class="cat-head"><div class="cat-ico">${c.icon}</div>
+        <div><h2>${c.name} <small style="color:var(--muted);font-weight:500">(${items.length})</small></h2><p>${c.desc}</p></div></div>
+      <div class="grid">${items.map(card).join("")}</div></section>`;
+  }).join("");
+}
+
+// stats
+$("#statTools").textContent = TOOLS.length;
+$("#statCats").textContent = CATS.length;
+$("#statFree").textContent = TOOLS.filter(t=>t.price!=="paid").length;
+
+// events
+let timer;
+$("#q").addEventListener("input",e=>{ clearTimeout(timer); timer=setTimeout(()=>{state.q=e.target.value;render();},120); });
+$("#price").addEventListener("change",e=>{ state.price=e.target.value; render(); });
+$("#chips").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  state.cat=b.dataset.cat; renderChips(); render();
+  $("#tools").scrollIntoView({behavior:"smooth"});
+});
+$("#list").addEventListener("click",e=>{
+  const b=e.target.closest(".fav"); if(!b) return;
+  const n=b.dataset.fav; favs.has(n)?favs.delete(n):favs.add(n);
+  store.set("aiTools.favs",[...favs]);
+  renderChips(); render();
+});
+$("#favLink").addEventListener("click",e=>{ e.preventDefault(); state.cat="fav"; renderChips(); render(); $("#tools").scrollIntoView({behavior:"smooth"}); });
+
+// theme
+const root=document.documentElement;
+const savedTheme=store.get("aiTools.theme",null);
+if(savedTheme) root.dataset.theme=savedTheme;
+$("#themeBtn").addEventListener("click",()=>{
+  const dark = root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark?"light":"dark"; store.set("aiTools.theme",root.dataset.theme);
+});
+
+// back to top
+const toTop=$("#toTop");
+addEventListener("scroll",()=>toTop.classList.toggle("show",scrollY>600),{passive:true});
+toTop.addEventListener("click",()=>scrollTo({top:0}));
+
+renderChips(); render();
+</script>
+</body>
+</html>
