@@ -338,17 +338,18 @@ const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.rand
 const pick = a => a[Math.random()*a.length|0];
 const COLORS = ["#ef5350","#ab47bc","#42a5f5","#26a69a","#ffa726","#ec407a","#7e57c2","#66bb6a","#29b6f6","#ff7043"];
 
-let stars = +(localStorage.getItem("aq_stars")||0);
-const done = JSON.parse(localStorage.getItem("aq_done")||"{}");
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let stars = +store.get("aq_stars",0)||0;
+let done = {}; try{ done = JSON.parse(store.get("aq_done","{}"))||{}; }catch(e){}
 let soundOn = true;
 $("#stars").textContent = stars;
 
 function addStars(n){
-  stars += n; localStorage.setItem("aq_stars",stars);
+  stars += n; store.set("aq_stars",stars);
   $("#stars").textContent = stars;
   const p=$("#starPill"); p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump");
 }
-function markDone(k,s){ done[k]=Math.max(done[k]||0,s); localStorage.setItem("aq_done",JSON.stringify(done)); refreshDone(); }
+function markDone(k,s){ done[k]=Math.max(done[k]||0,s); store.set("aq_done",JSON.stringify(done)); refreshDone(); }
 function refreshDone(){ for(const k of ["quiz","sort","match","balloon"]) $("#d-"+k).textContent = done[k] ? "⭐".repeat(done[k]) : ""; }
 refreshDone();
 
